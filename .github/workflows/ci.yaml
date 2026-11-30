@@ -20,5 +20,5 @@ jobs:
 
       - name: build test and check
         run: |
-          python -m py_complie app.py
+          python -m py_compile app.py
           pytest -v
