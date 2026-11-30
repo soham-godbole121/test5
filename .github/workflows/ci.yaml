@@ -1,0 +1,24 @@
+name: Python CI
+
+on: [push]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v5
+
+      - name: Setup python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+
+      - name: install pytest
+        run: pip install pytest
+
+      - name: build test and check
+        run: |
+        python -m pycomplie app.py
+        pytest -v
